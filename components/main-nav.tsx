@@ -1,8 +1,8 @@
 import * as React from "react"
 import Link from "next/link"
+import { siteConfig } from "@/constants/site"
 
 import { NavItem } from "@/types/nav"
-import { siteConfig } from "@/constants/site"
 import { cn } from "@/lib/utils"
 import { Icons } from "@/components/icons"
 

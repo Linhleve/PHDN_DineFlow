@@ -2,18 +2,18 @@
 
 import { useState } from "react"
 import {
-  Search,
-  ChevronDown,
-  Eye,
-  X,
-  Clock,
-  ChefHat,
-  CheckCircle2,
-  Package,
-  TrendingUp,
-  ShoppingBag,
-  DollarSign,
   AlertCircle,
+  CheckCircle2,
+  ChefHat,
+  ChevronDown,
+  Clock,
+  DollarSign,
+  Eye,
+  Package,
+  Search,
+  ShoppingBag,
+  TrendingUp,
+  X,
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -155,7 +155,14 @@ const PAGE_SIZE = 8
 
 const STATUS_CONFIG: Record<
   OrderStatus,
-  { label: string; color: string; bg: string; border: string; icon: React.ElementType; dot: string }
+  {
+    label: string
+    color: string
+    bg: string
+    border: string
+    icon: React.ElementType
+    dot: string
+  }
 > = {
   pending: {
     label: "Pending",
@@ -182,8 +189,6 @@ const STATUS_CONFIG: Record<
     dot: "bg-emerald-500",
   },
 }
-
-
 
 // map display label → filter value
 const STATUS_LABEL_TO_VALUE: Record<string, string> = {
@@ -240,7 +245,12 @@ function StatCard({
           <p className="mt-1 text-2xl font-bold text-gray-900">{value}</p>
           <p className="mt-1 text-xs text-gray-400">{sub}</p>
         </div>
-        <div className={cn("flex h-10 w-10 items-center justify-center rounded-xl", iconBg)}>
+        <div
+          className={cn(
+            "flex h-10 w-10 items-center justify-center rounded-xl",
+            iconBg
+          )}
+        >
           <Icon className={cn("h-5 w-5", iconColor)} />
         </div>
       </div>
@@ -388,7 +398,10 @@ function OrderDetailModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
-      <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} />
+      <div
+        className="absolute inset-0 bg-black/40 backdrop-blur-sm"
+        onClick={onClose}
+      />
 
       {/* Modal */}
       <div className="relative z-10 w-full max-w-lg rounded-2xl border border-gray-200 bg-white shadow-2xl">
@@ -579,11 +592,16 @@ export function OrderManagement() {
   })
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
-  const paged = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)
+  const paged = filtered.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE
+  )
 
   const handleStatusChange = (id: string, newStatus: OrderStatus) => {
     setOrders((prev) =>
-      prev.map((o) => (o.id === id ? { ...o, status: newStatus, updatedAt: "Just now" } : o))
+      prev.map((o) =>
+        o.id === id ? { ...o, status: newStatus, updatedAt: "Just now" } : o
+      )
     )
     if (selectedOrder?.id === id) {
       setSelectedOrder((prev) => (prev ? { ...prev, status: newStatus } : null))
@@ -683,24 +701,28 @@ export function OrderManagement() {
 
         {/* Table Header */}
         <div className="grid grid-cols-[2fr_2fr_1.5fr_2fr_1.5fr_1.5fr] border-b border-gray-100 bg-gray-50/60 px-6 py-3">
-          {["Order ID", "Customer", "Table", "Status", "Total", "Actions"].map((h) => (
-            <span 
-              key={h} 
-              className={cn(
-                "text-xs font-semibold uppercase tracking-wider text-gray-500",
-                h === "Actions" && "text-right"
-              )}
-            >
-              {h}
-            </span>
-          ))}
+          {["Order ID", "Customer", "Table", "Status", "Total", "Actions"].map(
+            (h) => (
+              <span
+                key={h}
+                className={cn(
+                  "text-xs font-semibold uppercase tracking-wider text-gray-500",
+                  h === "Actions" && "text-right"
+                )}
+              >
+                {h}
+              </span>
+            )
+          )}
         </div>
 
         {/* Rows */}
         {paged.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 text-center">
             <span className="text-4xl">🛒</span>
-            <p className="mt-3 text-sm font-medium text-gray-500">No orders found</p>
+            <p className="mt-3 text-sm font-medium text-gray-500">
+              No orders found
+            </p>
             <p className="text-xs text-gray-400">Try adjusting your filters</p>
           </div>
         ) : (
@@ -729,7 +751,9 @@ export function OrderManagement() {
                 <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-400 to-indigo-500 text-xs font-bold text-white">
                   {order.customer.charAt(0)}
                 </div>
-                <p className="truncate text-sm font-medium text-gray-800">{order.customer}</p>
+                <p className="truncate text-sm font-medium text-gray-800">
+                  {order.customer}
+                </p>
               </div>
 
               {/* Table */}
@@ -742,7 +766,9 @@ export function OrderManagement() {
               <StatusBadge status={order.status} />
 
               {/* Total */}
-              <p className="text-sm font-bold text-gray-900">${order.total.toFixed(2)}</p>
+              <p className="text-sm font-bold text-gray-900">
+                ${order.total.toFixed(2)}
+              </p>
 
               {/* Actions */}
               <div className="flex items-center justify-end gap-2">
@@ -772,8 +798,10 @@ export function OrderManagement() {
         {/* Footer */}
         <div className="flex items-center justify-between border-t border-gray-100 px-6 py-4">
           <p className="text-sm text-gray-500">
-            Showing {filtered.length === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1}–
-            {Math.min(currentPage * PAGE_SIZE, filtered.length)} of {filtered.length} orders
+            Showing{" "}
+            {filtered.length === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1}–
+            {Math.min(currentPage * PAGE_SIZE, filtered.length)} of{" "}
+            {filtered.length} orders
           </p>
           <Pagination
             currentPage={currentPage}

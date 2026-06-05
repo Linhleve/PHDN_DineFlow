@@ -11,9 +11,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
       <AdminSidebar />
 
       {/* Nội dung trang, đẩy sang phải để tránh sidebar */}
-      <main className="ml-[200px] min-h-screen overflow-auto">
-        {children}
-      </main>
+      <main className="ml-[200px] min-h-screen overflow-auto">{children}</main>
     </div>
   )
 }

@@ -8,13 +8,14 @@
  */
 
 export const ROUTES = {
-  // Public
-  HOME: "/",
-  MENU: "/menu",
-  MENU_DETAIL: (id: string) => `/menu/${id}`,
-  BOOKING: "/booking",
-  ABOUT: "/about",
-  CONTACT: "/contact",
+  HOME: "/user",
+  MENU: "/user/menu",
+  MENU_DETAIL: (id: string) => `/user/menu/${id}`,
+  BOOKING: "/user/booking",
+  ABOUT: "/user/about",
+  CONTACT: "/user/contact",
+  
+  // Các phần dưới (// Auth, // Dashboard) HOÀN TOÀN GIỮ NGUYÊN không thay đổi gì...
 
   // Auth
   LOGIN: "/login",

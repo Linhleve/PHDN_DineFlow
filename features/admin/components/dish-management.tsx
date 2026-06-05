@@ -1,10 +1,11 @@
 "use client"
 
 import { useState } from "react"
-import { Search, Plus, ChevronDown, Pencil, Trash2 } from "lucide-react"
+import { ChevronDown, Pencil, Plus, Search, Trash2 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { DishDialog, DishData } from "./dish-dialog"
+
+import { DishData, DishDialog } from "./dish-dialog"
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -113,7 +114,14 @@ const DISHES: Dish[] = [
   },
 ]
 
-const CATEGORIES = ["All Categories", "Pizza", "Salad", "Pasta", "Main Course", "Dessert"]
+const CATEGORIES = [
+  "All Categories",
+  "Pizza",
+  "Salad",
+  "Pasta",
+  "Main Course",
+  "Dessert",
+]
 const STATUSES = ["Any Status", "In Stock", "Out of Stock"]
 const PAGE_SIZE = 10
 const TOTAL_DISHES = 85
@@ -250,10 +258,20 @@ function Pagination({
   onPageChange: (p: number) => void
 }) {
   const getPages = () => {
-    if (totalPages <= 5) return Array.from({ length: totalPages }, (_, i) => i + 1)
+    if (totalPages <= 5)
+      return Array.from({ length: totalPages }, (_, i) => i + 1)
     if (currentPage <= 3) return [1, 2, 3, "...", totalPages]
-    if (currentPage >= totalPages - 2) return [1, "...", totalPages - 2, totalPages - 1, totalPages]
-    return [1, "...", currentPage - 1, currentPage, currentPage + 1, "...", totalPages]
+    if (currentPage >= totalPages - 2)
+      return [1, "...", totalPages - 2, totalPages - 1, totalPages]
+    return [
+      1,
+      "...",
+      currentPage - 1,
+      currentPage,
+      currentPage + 1,
+      "...",
+      totalPages,
+    ]
   }
 
   return (
@@ -268,7 +286,10 @@ function Pagination({
 
       {getPages().map((page, i) =>
         page === "..." ? (
-          <span key={`ellipsis-${i}`} className="px-2 py-2 text-sm text-gray-400">
+          <span
+            key={`ellipsis-${i}`}
+            className="px-2 py-2 text-sm text-gray-400"
+          >
             …
           </span>
         ) : (
@@ -309,7 +330,9 @@ export function DishManagement() {
 
   // Dialog State
   const [isDialogOpen, setIsDialogOpen] = useState(false)
-  const [selectedDishData, setSelectedDishData] = useState<DishData | null>(null)
+  const [selectedDishData, setSelectedDishData] = useState<DishData | null>(
+    null
+  )
 
   const totalPages = 9
 
@@ -329,7 +352,7 @@ export function DishManagement() {
       image: dish.image,
       vatType: "item",
       vatRate: 20,
-      vatAmount: dish.price * 0.2
+      vatAmount: dish.price * 0.2,
     })
     setIsDialogOpen(true)
   }
@@ -347,14 +370,14 @@ export function DishManagement() {
         prev.map((d) =>
           d.id === data.id
             ? {
-              ...d,
-              name: data.name,
-              description: data.description,
-              price: data.price,
-              category: data.category,
-              inStock: data.inStock,
-              image: data.image,
-            }
+                ...d,
+                name: data.name,
+                description: data.description,
+                price: data.price,
+                category: data.category,
+                inStock: data.inStock,
+                image: data.image,
+              }
             : d
         )
       )
@@ -376,7 +399,8 @@ export function DishManagement() {
   const filteredDishes = dishes.filter((d) => {
     const matchesSearch =
       search === "" || d.name.toLowerCase().includes(search.toLowerCase())
-    const matchesCategory = category === "All Categories" || d.category === category
+    const matchesCategory =
+      category === "All Categories" || d.category === category
     const matchesStatus =
       status === "Any Status" ||
       (status === "In Stock" && d.inStock) ||
@@ -465,7 +489,9 @@ export function DishManagement() {
         {filteredDishes.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 text-center">
             <span className="text-4xl">🍽️</span>
-            <p className="mt-3 text-sm font-medium text-gray-500">No dishes found</p>
+            <p className="mt-3 text-sm font-medium text-gray-500">
+              No dishes found
+            </p>
             <p className="text-xs text-gray-400">Try adjusting your filters</p>
           </div>
         ) : (
@@ -474,7 +500,8 @@ export function DishManagement() {
               key={dish.id}
               className={cn(
                 "grid grid-cols-[1fr_2.5fr_1.2fr_1.5fr_1.8fr_1fr] items-center px-6 py-4 transition-colors duration-100 hover:bg-gray-50/70",
-                index !== filteredDishes.length - 1 && "border-b border-gray-100"
+                index !== filteredDishes.length - 1 &&
+                  "border-b border-gray-100"
               )}
             >
               {/* Thumbnail */}
@@ -482,8 +509,12 @@ export function DishManagement() {
 
               {/* Name + description */}
               <div className="min-w-0 pr-4">
-                <p className="truncate text-sm font-semibold text-gray-900">{dish.name}</p>
-                <p className="truncate text-xs text-gray-500">{dish.description}</p>
+                <p className="truncate text-sm font-semibold text-gray-900">
+                  {dish.name}
+                </p>
+                <p className="truncate text-xs text-gray-500">
+                  {dish.description}
+                </p>
               </div>
 
               {/* Price */}
@@ -537,7 +568,8 @@ export function DishManagement() {
         <div className="flex items-center justify-between border-t border-gray-100 px-6 py-4">
           <p className="text-sm text-gray-500">
             Showing {(currentPage - 1) * PAGE_SIZE + 1}–
-            {Math.min(currentPage * PAGE_SIZE, TOTAL_DISHES)} of {TOTAL_DISHES} dishes
+            {Math.min(currentPage * PAGE_SIZE, TOTAL_DISHES)} of {TOTAL_DISHES}{" "}
+            dishes
           </p>
           <Pagination
             currentPage={currentPage}

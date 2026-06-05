@@ -1,7 +1,7 @@
 import "@/app/globals.css"
 import { Metadata } from "next"
-
 import { siteConfig } from "@/constants/site"
+
 import { fontSans } from "@/lib/fonts"
 import { cn } from "@/lib/utils"
 import { ConditionalSiteHeader } from "@/components/conditional-site-header"

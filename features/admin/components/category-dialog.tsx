@@ -1,6 +1,7 @@
 "use client"
-import React, { useState, useEffect, useRef } from "react"
-import { X, UploadCloud, Trash2, Link2 } from "lucide-react"
+
+import React, { useEffect, useRef, useState } from "react"
+import { Link2, Trash2, UploadCloud, X } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
@@ -20,14 +21,46 @@ interface CategoryDialogProps {
 }
 
 const PRESETS = [
-  { label: "Pizza & Starters", image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=150&q=80" },
-  { label: "Sushi & Mains", image: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=150&q=80" },
-  { label: "Salads & Veggies", image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=150&q=80" },
-  { label: "Fruits & Berries", image: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=150&q=80" },
-  { label: "Ramen & Soup", image: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=150&q=80" },
-  { label: "Burger & Fast Food", image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=150&q=80" },
-  { label: "Bakery & Desserts", image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=150&q=80" },
-  { label: "Drinks & Cocktails", image: "https://images.unsplash.com/photo-1497534446932-c925b458314e?auto=format&fit=crop&w=150&q=80" },
+  {
+    label: "Pizza & Starters",
+    image:
+      "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=150&q=80",
+  },
+  {
+    label: "Sushi & Mains",
+    image:
+      "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=150&q=80",
+  },
+  {
+    label: "Salads & Veggies",
+    image:
+      "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=150&q=80",
+  },
+  {
+    label: "Fruits & Berries",
+    image:
+      "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=150&q=80",
+  },
+  {
+    label: "Ramen & Soup",
+    image:
+      "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=150&q=80",
+  },
+  {
+    label: "Burger & Fast Food",
+    image:
+      "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=150&q=80",
+  },
+  {
+    label: "Bakery & Desserts",
+    image:
+      "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=150&q=80",
+  },
+  {
+    label: "Drinks & Cocktails",
+    image:
+      "https://images.unsplash.com/photo-1497534446932-c925b458314e?auto=format&fit=crop&w=150&q=80",
+  },
 ]
 
 export function CategoryDialog({
@@ -59,7 +92,9 @@ export function CategoryDialog({
         }
       } else {
         setName("")
-        setImage("https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=150&q=80")
+        setImage(
+          "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=150&q=80"
+        )
         setBgColor("bg-orange-100")
         setAvailable(true)
         setUrlInput("")
@@ -118,7 +153,9 @@ export function CategoryDialog({
     onSave({
       id: initialData?.id,
       name,
-      image: image || "https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=150&q=80",
+      image:
+        image ||
+        "https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=150&q=80",
       bgColor,
       available,
     })
@@ -128,14 +165,13 @@ export function CategoryDialog({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
-      <div 
+      <div
         className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity duration-300"
         onClick={onClose}
       />
-      
+
       {/* Modal Container */}
       <div className="relative z-10 w-full max-w-lg transform overflow-hidden rounded-2xl bg-white shadow-2xl transition-all duration-300 flex flex-col max-h-[90vh]">
-        
         {/* Header */}
         <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4">
           <h2 className="text-xl font-bold text-gray-900">
@@ -150,10 +186,15 @@ export function CategoryDialog({
         </div>
 
         {/* Scrollable Form Body */}
-        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto px-6 py-5 space-y-5">
+        <form
+          onSubmit={handleSubmit}
+          className="flex-1 overflow-y-auto px-6 py-5 space-y-5"
+        >
           {/* Category Name */}
           <div className="space-y-1.5">
-            <label className="text-sm font-semibold text-gray-700">Category Name</label>
+            <label className="text-sm font-semibold text-gray-700">
+              Category Name
+            </label>
             <input
               type="text"
               required
@@ -167,7 +208,9 @@ export function CategoryDialog({
           {/* Category Image Selection */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <label className="text-sm font-semibold text-gray-700">Category Image</label>
+              <label className="text-sm font-semibold text-gray-700">
+                Category Image
+              </label>
               <button
                 type="button"
                 onClick={() => setShowUrlField(!showUrlField)}
@@ -206,7 +249,10 @@ export function CategoryDialog({
               >
                 <UploadCloud className="h-8 w-8 text-slate-400 group-hover:text-blue-500 transition-colors mb-1" />
                 <p className="text-xs text-slate-600">
-                  Drag image here or <span className="text-blue-500 font-semibold group-hover:underline">browse</span>
+                  Drag image here or{" "}
+                  <span className="text-blue-500 font-semibold group-hover:underline">
+                    browse
+                  </span>
                 </p>
                 <input
                   ref={fileInputRef}
@@ -224,12 +270,13 @@ export function CategoryDialog({
               <div className="relative shrink-0">
                 <div className="h-16 w-16 overflow-hidden rounded-xl border border-gray-200 shadow-sm bg-gray-50 flex items-center justify-center">
                   {image ? (
-                    <img 
-                      src={image} 
-                      alt="Category Preview" 
+                    <img
+                      src={image}
+                      alt="Category Preview"
                       className="h-full w-full object-cover"
                       onError={(e) => {
-                        e.currentTarget.src = "https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=150&q=80"
+                        e.currentTarget.src =
+                          "https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=150&q=80"
                       }}
                     />
                   ) : (
@@ -249,10 +296,12 @@ export function CategoryDialog({
                   </button>
                 )}
               </div>
-              
+
               {/* Presets Grid */}
               <div className="flex-1 space-y-1.5">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-gray-400">Or choose a preset category image</p>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                  Or choose a preset category image
+                </p>
                 <div className="grid grid-cols-4 gap-1.5 max-h-[110px] overflow-y-auto p-1 bg-gray-50/50 border border-gray-100 rounded-lg">
                   {PRESETS.map((preset) => (
                     <button
@@ -265,13 +314,15 @@ export function CategoryDialog({
                       }}
                       className={cn(
                         "relative h-10 w-full overflow-hidden rounded-md border transition-all active:scale-95",
-                        image === preset.image ? "ring-2 ring-blue-500 border-transparent scale-95 shadow-sm" : "border-gray-200 hover:border-gray-300"
+                        image === preset.image
+                          ? "ring-2 ring-blue-500 border-transparent scale-95 shadow-sm"
+                          : "border-gray-200 hover:border-gray-300"
                       )}
                     >
-                      <img 
-                        src={preset.image} 
-                        alt={preset.label} 
-                        className="h-full w-full object-cover" 
+                      <img
+                        src={preset.image}
+                        alt={preset.label}
+                        className="h-full w-full object-cover"
                       />
                       <div className="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
                         <span className="text-[8px] text-white font-bold leading-tight text-center px-1 truncate w-full">
@@ -288,10 +339,14 @@ export function CategoryDialog({
           {/* Availability Toggle */}
           <div className="flex items-center justify-between border-t border-gray-100 pt-4">
             <div>
-              <span className="text-sm font-semibold text-gray-800">Status</span>
-              <p className="text-xs text-gray-400">Enable or disable this category</p>
+              <span className="text-sm font-semibold text-gray-800">
+                Status
+              </span>
+              <p className="text-xs text-gray-400">
+                Enable or disable this category
+              </p>
             </div>
-            
+
             <button
               type="button"
               role="switch"
@@ -329,9 +384,7 @@ export function CategoryDialog({
             {initialData ? "Save Changes" : "Add Category"}
           </button>
         </div>
-
       </div>
     </div>
   )
 }
-

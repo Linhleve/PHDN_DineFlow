@@ -1,10 +1,11 @@
 "use client"
 
 import { useState } from "react"
-import { Plus, MoreHorizontal } from "lucide-react"
+import { MoreHorizontal, Plus } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { CategoryDialog, CategoryData } from "./category-dialog"
+
+import { CategoryData, CategoryDialog } from "./category-dialog"
 
 interface Category {
   id: number
@@ -21,7 +22,8 @@ const initialCategories: Category[] = [
     name: "Appetizers",
     itemCount: 15,
     available: true,
-    image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=150&q=80",
+    image:
+      "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=150&q=80",
     bgColor: "bg-orange-100",
   },
   {
@@ -29,7 +31,8 @@ const initialCategories: Category[] = [
     name: "Main Courses",
     itemCount: 42,
     available: true,
-    image: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=150&q=80",
+    image:
+      "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=150&q=80",
     bgColor: "bg-pink-100",
   },
   {
@@ -37,7 +40,8 @@ const initialCategories: Category[] = [
     name: "Beverages",
     itemCount: 30,
     available: true,
-    image: "https://images.unsplash.com/photo-1497534446932-c925b458314e?auto=format&fit=crop&w=150&q=80",
+    image:
+      "https://images.unsplash.com/photo-1497534446932-c925b458314e?auto=format&fit=crop&w=150&q=80",
     bgColor: "bg-green-100",
   },
   {
@@ -45,7 +49,8 @@ const initialCategories: Category[] = [
     name: "Desserts",
     itemCount: 12,
     available: false,
-    image: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=150&q=80",
+    image:
+      "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=150&q=80",
     bgColor: "bg-red-100",
   },
   {
@@ -53,7 +58,8 @@ const initialCategories: Category[] = [
     name: "Lunch Specials",
     itemCount: 8,
     available: false,
-    image: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=150&q=80",
+    image:
+      "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=150&q=80",
     bgColor: "bg-yellow-100",
   },
 ]
@@ -89,10 +95,11 @@ function Toggle({
 export function CategoryManagement() {
   const [categories, setCategories] = useState<Category[]>(initialCategories)
   const [openMenu, setOpenMenu] = useState<number | null>(null)
-  
+
   // Dialog State
   const [isDialogOpen, setIsDialogOpen] = useState(false)
-  const [selectedCategoryData, setSelectedCategoryData] = useState<CategoryData | null>(null)
+  const [selectedCategoryData, setSelectedCategoryData] =
+    useState<CategoryData | null>(null)
 
   const toggleAvailability = (id: number, value: boolean) => {
     setCategories((prev) =>
@@ -111,7 +118,7 @@ export function CategoryManagement() {
       name: cat.name,
       image: cat.image,
       bgColor: cat.bgColor,
-      available: cat.available
+      available: cat.available,
     })
     setIsDialogOpen(true)
     setOpenMenu(null)
@@ -148,7 +155,7 @@ export function CategoryManagement() {
         image: data.image,
         bgColor: data.bgColor,
         available: data.available,
-        itemCount: 0 // New category starts with 0 items
+        itemCount: 0, // New category starts with 0 items
       }
       setCategories((prev) => [...prev, newCat])
     }
@@ -158,7 +165,9 @@ export function CategoryManagement() {
     <div className="flex-1 bg-[#f0f2f5] p-8">
       {/* Page header */}
       <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-3xl font-bold text-gray-900">Category Management</h1>
+        <h1 className="text-3xl font-bold text-gray-900">
+          Category Management
+        </h1>
         <button
           id="add-new-category-btn"
           onClick={handleAddClick}
@@ -173,11 +182,21 @@ export function CategoryManagement() {
       <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
         {/* Table header */}
         <div className="grid grid-cols-[1.2fr_2fr_1.5fr_1.5fr_1fr] border-b border-gray-100 bg-gray-50/60 px-6 py-3 items-center">
-          <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">Thumbnail</span>
-          <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">Category Name</span>
-          <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">Number of Items</span>
-          <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">Availability</span>
-          <span className="text-xs font-semibold uppercase tracking-wider text-gray-500 text-right">Actions</span>
+          <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+            Thumbnail
+          </span>
+          <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+            Category Name
+          </span>
+          <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+            Number of Items
+          </span>
+          <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+            Availability
+          </span>
+          <span className="text-xs font-semibold uppercase tracking-wider text-gray-500 text-right">
+            Actions
+          </span>
         </div>
 
         {/* Rows */}
@@ -197,17 +216,22 @@ export function CategoryManagement() {
                   alt={category.name}
                   className="h-full w-full object-cover"
                   onError={(e) => {
-                    e.currentTarget.src = "https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=150&q=80";
+                    e.currentTarget.src =
+                      "https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=150&q=80"
                   }}
                 />
               </div>
             </div>
 
             {/* Category name */}
-            <span className="text-sm font-medium text-gray-900">{category.name}</span>
+            <span className="text-sm font-medium text-gray-900">
+              {category.name}
+            </span>
 
             {/* Item count */}
-            <span className="text-sm text-gray-600">{category.itemCount} items</span>
+            <span className="text-sm text-gray-600">
+              {category.itemCount} items
+            </span>
 
             {/* Availability toggle */}
             <div className="flex items-center gap-3">
@@ -241,17 +265,19 @@ export function CategoryManagement() {
                 <div
                   className={cn(
                     "absolute right-0 z-20 w-40 rounded-lg border border-gray-100 bg-white py-1 shadow-lg",
-                    index >= categories.length - 2 ? "bottom-full mb-1" : "top-full mt-1"
+                    index >= categories.length - 2
+                      ? "bottom-full mb-1"
+                      : "top-full mt-1"
                   )}
                   onMouseLeave={() => setOpenMenu(null)}
                 >
-                  <button 
+                  <button
                     onClick={() => handleEditClick(category)}
                     className="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50"
                   >
                     Edit
                   </button>
-                  <button 
+                  <button
                     onClick={() => handleDeleteClick(category.id)}
                     className="block w-full px-4 py-2 text-left text-sm text-red-600 hover:bg-red-50"
                   >

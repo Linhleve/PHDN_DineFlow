@@ -6,8 +6,16 @@ export const siteConfig = {
     "Beautifully designed components built with Radix UI and Tailwind CSS.",
   mainNav: [
     {
-      title: "Home",
-      href: "/",
+      title: "Trang chủ",
+      href: "/user",
+    },
+    {
+      title: "Menu",
+      href: "/user/menu",
+    },
+    {
+      title: "Đặt bàn",
+      href: "/user/booking",
     },
   ],
   links: {
@@ -15,4 +23,4 @@ export const siteConfig = {
     github: "https://github.com/shadcn/ui",
     docs: "https://ui.shadcn.com",
   },
-}
+};

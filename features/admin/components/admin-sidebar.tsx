@@ -3,12 +3,12 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
+  ChefHat,
   LayoutDashboard,
+  Settings,
+  ShoppingBag,
   Tag,
   UtensilsCrossed,
-  ShoppingBag,
-  Settings,
-  ChefHat,
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
